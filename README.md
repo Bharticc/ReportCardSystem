@@ -1,6 +1,19 @@
 # Report Card Management System
 The Report Card Management System is a web-based application that automates student result management. It allows administrators to manage students, subjects, and marks, while enabling students to securely view and download their report cards 
 
+## 📸 Screenshots
+
+>Student/Admin Login: 
+<img width="1919" height="863" alt="Screenshot 2025-12-22 124817" src="https://github.com/user-attachments/assets/ffc38314-2c79-4f76-8b7f-3c9d024ba5a5" />
+
+>Admin Dashboard :
+<img width="1911" height="858" alt="Screenshot 2025-12-22 125001" src="https://github.com/user-attachments/assets/30233443-1279-40cd-9469-8bca941fab70" />
+
+
+>Manage Student: 
+<img width="1886" height="853" alt="Screenshot 2025-12-22 125143" src="https://github.com/user-attachments/assets/dae3be0b-4fbc-4f4d-9df5-718b634c1aa5" />
+
+
 ## 👥 User Roles
 ### Admin / Faculty
 
@@ -55,7 +68,7 @@ The Report Card Management System is a web-based application that automates stud
 
 > **Database:** MySQL / PostgreSQL / MongoDB
 
-> **Tools:** Git, GitHub
+> **Tools:** Git, GitHub 
 
 ## 🎯 Project Objective
 
