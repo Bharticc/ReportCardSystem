@@ -1,0 +1,65 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}
+
+@* @{
+    Layout = "~/Views/Shared/Student_Layout.cshtml";
+    ViewData["Title"] = "Student Dashboard";
+}
+
+<h2>Welcome, @ViewBag.StudentName!</h2>
+<p>This is your student dashboard. You can view your report card below:</p>
+
+<a asp-action="ReportCard" class="btn btn-primary mt-3">View My Report Card</a> *@
+
+@model ReportCardSystem.Models.ViewModels.ReportCardViewModel
+@{
+    Layout = "~/Views/Shared/Student_Layout.cshtml";
+    ViewData["Title"] = "Student Dashboard";
+}
+
+<h2>Welcome, @ViewBag.StudentName!</h2>
+<p>Your report card is displayed below:</p>
+
+@if (Model != null && Model.SubjectMarks.Any())
+{
+    <div class="mt-3">
+        <a asp-controller="Reports" asp-action="DownloadReportCard" asp-route-rollNumber="@Model.RollNo" class="btn btn-success mb-3">Download PDF</a>
+
+        <div class="card shadow p-4">
+            <h3 class="text-center">Report Card</h3>
+            <hr />
+            <h5>Student: @Model.StudentName</h5>
+            <h6>Roll No: @Model.RollNo</h6>
+            <br />
+            <table class="table table-bordered">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Subject</th>
+                        <th>Marks Obtained</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var mark in Model.SubjectMarks)
+                    {
+                        <tr>
+                            <td>@mark.Key</td>
+                            <td>@mark.Value.ToString("0.##")</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+            <hr />
+            <p><strong>Total Marks:</strong> @Model.TotalMarks</p>
+            <p><strong>Percentage:</strong> @Model.Percentage.ToString("0.##") %</p>
+            <p><strong>Grade:</strong> @Model.Grade</p>
+            <p><strong>Status:</strong> @Model.ResultStatus</p>
+        </div>
+    </div>
+}
+else
+{
+    <p class="text-danger">No marks found for your account yet.</p>
+}

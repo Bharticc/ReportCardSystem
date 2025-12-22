@@ -1,0 +1,153 @@
+﻿
+@* @{
+    Layout = null;
+    ViewData["Title"] = "Login";
+    var selectedRole = ViewBag.Role as string ?? "";
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <title>@ViewData["Title"] - ReportCardSystem</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <style>
+        body {
+            height: 100vh;
+            background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('/images/background.jpg') no-repeat center center fixed;
+            background-size: cover;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+    </style>
+</head>
+<body class="bg-light d-flex justify-content-center align-items-center" style="height:100vh;">
+
+    <div class="card shadow-sm" style="width: 350px;">
+        <div class="card-body p-4">
+
+            <h4 class="card-title mb-4 text-center">@selectedRole Login</h4>
+
+            <form asp-action="Login" method="post">
+                <input type="hidden" name="role" value="@selectedRole" />
+
+                <div class="mb-3">
+                    <label for="username" class="form-label">Username</label>
+                    <input type="text" name="Username" class="form-control" id="username" required />
+                </div>
+
+                <div class="mb-3">
+                    <label for="password" class="form-label">Password</label>
+                    <input type="password" name="Password" class="form-control" id="password" required />
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Role</label>
+                    <input type="text" class="form-control" value="@selectedRole" readonly />
+                </div>
+
+                <button type="submit" class="btn btn-primary w-100">Login</button>
+            </form>
+
+            @if (selectedRole == "Admin")
+            {
+                <div class="mt-3 text-center">
+                    <a asp-action="RegisterAdmin" class="btn btn-link p-0">New Admin</a>
+                </div>
+            }
+
+            @if (!ViewData.ModelState.IsValid)
+            {
+                <div class="text-danger mt-3">
+                    @foreach (var error in ViewData.ModelState.Values.SelectMany(v => v.Errors))
+                    {
+                        <div>@error.ErrorMessage</div>
+                    }
+                </div>
+            }
+
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html> *@
+
+
+
+@{
+    Layout = null;
+    ViewData["Title"] = "Admin Login";
+    var selectedRole = ViewBag.Role as string ?? "Admin"; // Default to Admin if null
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <title>@ViewData["Title"] - ReportCardSystem</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <style>
+        body {
+            height: 100vh;
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('/images/background.jpg') no-repeat center center fixed;
+            background-size: cover;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+    </style>
+</head>
+<body class="bg-light d-flex justify-content-center align-items-center" style="height:100vh;">
+
+    <div class="card shadow-sm" style="width: 350px;">
+        <div class="card-body p-4">
+
+            <h4 class="card-title mb-4 text-center">@selectedRole Login</h4>
+
+            <form asp-action="Login" method="post">
+                <!-- Hidden field ensures role is submitted -->
+                <input type="hidden" name="role" value="@selectedRole" />
+
+                <div class="mb-3">
+                    <label for="username" class="form-label">Username</label>
+                    <input type="text" name="Username" class="form-control" id="username" required />
+                </div>
+
+                <div class="mb-3">
+                    <label for="password" class="form-label">Password</label>
+                    <input type="password" name="Password" class="form-control" id="password" required />
+                </div>
+
+                <!-- Display role but do not use for posting -->
+                <div class="mb-3">
+                    <label class="form-label">Role</label>
+                    <input type="text" class="form-control" value="@selectedRole" readonly />
+                </div>
+
+                <button type="submit" class="btn btn-primary w-100">Login</button>
+            </form>
+
+            <div class="mt-3 text-center">
+                <a asp-action="RegisterAdmin" class="btn btn-link p-0">New Admin</a>
+            </div>
+
+            @if (!ViewData.ModelState.IsValid)
+            {
+                <div class="text-danger mt-3">
+                    @foreach (var error in ViewData.ModelState.Values.SelectMany(v => v.Errors))
+                    {
+                        <div>@error.ErrorMessage</div>
+                    }
+                </div>
+            }
+
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
+
+

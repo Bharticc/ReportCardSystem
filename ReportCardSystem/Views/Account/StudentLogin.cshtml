@@ -1,0 +1,71 @@
+﻿@model ReportCardSystem.Models.ViewModels.StudentLoginViewModel
+
+@{
+    Layout = null;
+    ViewData["Title"] = "Student Login";
+    var selectedRole = "Student"; // role fixed for student
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <title>@ViewData["Title"] - ReportCardSystem</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <style>
+        body {
+            height: 100vh;
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('/images/background.jpg') no-repeat center center fixed;
+            background-size: cover;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .card {
+            width: 100%;
+            max-width: 450px;
+            border-radius: 10px;
+        }
+
+        .card-body {
+            padding: 30px;
+        }
+    </style>
+</head>
+<body>
+    <div class="card shadow p-4">
+        <h3 class="text-center mb-3">@selectedRole Login</h3>
+        <hr />
+
+        <form asp-action="StudentLogin" method="post">
+            <div class="mb-3">
+                <label asp-for="RollNo" class="form-label">Roll No</label>
+                <input asp-for="RollNo" class="form-control" placeholder="Enter your Roll No" />
+                <span asp-validation-for="RollNo" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Password" class="form-label">Password</label>
+                <input asp-for="Password" type="password" class="form-control" placeholder="Default: Your Mobile Number" />
+                <span asp-validation-for="Password" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Role</label>
+                <input type="text" class="form-control" value="@selectedRole" readonly />
+            </div>
+
+            <button type="submit" class="btn btn-primary w-100">Login</button>
+        </form>
+
+        @if (TempData["ErrorMessage"] != null)
+        {
+            <div class="alert alert-danger mt-3">@TempData["ErrorMessage"]</div>
+        }
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <partial name="_ValidationScriptsPartial" />
+</body>
+</html>

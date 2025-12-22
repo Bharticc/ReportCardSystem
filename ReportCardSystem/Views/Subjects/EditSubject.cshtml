@@ -1,0 +1,54 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}
+
+@model ReportCardSystem.Models.Subject
+
+@{
+    ViewData["Title"] = "Edit Subject";
+}
+
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success">
+        @TempData["SuccessMessage"]
+    </div>
+}
+@if (TempData["ErrorMessage"] != null)
+{
+    <div class="alert alert-danger">
+        @TempData["ErrorMessage"]
+    </div>
+}
+
+<h2>Edit Subject</h2>
+
+<form asp-action="EditSubject" method="post">
+    <input type="hidden" asp-for="SubjectId" />
+
+    <div class="form-group">
+        <label asp-for="Code"></label>
+        <input asp-for="Code" class="form-control" />
+        <span asp-validation-for="Code" class="text-danger"></span>
+    </div>
+    <div class="form-group">
+        <label asp-for="Name">Subject</label>
+        <input asp-for="Name" class="form-control" />
+        <span asp-validation-for="Name" class="text-danger"></span>
+    </div>
+    <div class="form-group">
+        <label asp-for="MaxMarks"></label>
+        <input asp-for="MaxMarks" class="form-control" />
+        <span asp-validation-for="MaxMarks" class="text-danger"></span>
+    </div>
+    <div class="form-group">
+        <label asp-for="PassingMarks"></label>
+        <input asp-for="PassingMarks" class="form-control" />
+        <span asp-validation-for="PassingMarks" class="text-danger"></span>
+    </div>
+    <br />
+    <button type="submit" class="btn btn-primary">Update</button>
+    <a asp-action="SubjectIndex" class="btn btn-secondary">Cancel</a>
+</form>

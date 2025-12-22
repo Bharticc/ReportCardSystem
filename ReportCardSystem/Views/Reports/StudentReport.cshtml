@@ -1,0 +1,43 @@
+﻿@model ReportCardSystem.Models.ViewModels.ReportCardViewModel
+@{
+    Layout = "~/Views/Shared/Student_Layout.cshtml";
+    ViewData["Title"] = "My Report Card";
+}
+
+<div class="card shadow p-4">
+    <h3 class="text-center">My Report Card</h3>
+    <hr />
+
+    <h5>Student: @Model.StudentName</h5>
+    <h6>Roll No: @Model.RollNo</h6>
+    <br />
+
+    <table class="table table-bordered">
+        <thead class="table-dark">
+            <tr>
+                <th>Subject</th>
+                <th>Marks Obtained</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var mark in Model.SubjectMarks)
+            {
+                <tr>
+                    <td>@mark.Key</td>
+                    <td>@mark.Value</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+    <hr />
+    <p><strong>Total Marks:</strong> @Model.TotalMarks</p>
+    <p><strong>Percentage:</strong> @Model.Percentage.ToString("0.##") %</p>
+    <p><strong>Grade:</strong> @Model.Grade</p>
+    <p><strong>Status:</strong> @Model.ResultStatus</p>
+
+    <div class="mt-3">
+        <a asp-action="CreateReport" class="btn btn-secondary">⬅ Back</a>
+        <a asp-action="DownloadPdf" asp-route-rollNumber="@Model.RollNo" class="btn btn-success">⬇ Download PDF</a>
+    </div>
+</div>

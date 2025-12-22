@@ -1,0 +1,31 @@
+﻿@model ReportCardSystem.Models.Mark
+
+@{
+    ViewData["Title"] = "Edit Marks";
+}
+
+<div class="card shadow-sm p-4 col-md-6 mx-auto">
+    <h2 class="mb-4">Edit Marks</h2>
+
+    <form asp-action="Edit" method="post">
+        <input type="hidden" name="id" value="@Model.MarkId" />
+
+        <div class="mb-3">
+            <label class="form-label">Student</label>
+            <input type="text" class="form-control" value="@Model.Student.FirstName @Model.Student.LastName" disabled />
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Subject</label>
+            <input type="text" class="form-control" value="@Model.Subject.Name" disabled />
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Marks Obtained</label>
+            <input type="number" name="MarksObtained" class="form-control" value="@Model.MarksObtained" required />
+        </div>
+
+        <button type="submit" class="btn btn-primary">Update Marks</button>
+        <a asp-action="MarkIndex" class="btn btn-secondary ms-2">Cancel</a>
+    </form>
+</div>

@@ -1,0 +1,140 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}
+@* 
+@model ReportCardSystem.Models.Student
+
+@{
+    ViewData["Title"] = "Add Student";
+}
+
+<h2>Add Student</h2>
+
+<form asp-action="Create" method="post">
+    <div class="form-group">
+        <label asp-for="RollNo"></label>
+        <input asp-for="RollNo" class="form-control" />
+        <span asp-validation-for="RollNo" class="text-danger"></span>
+    </div>
+    <div class="form-group">
+        <label asp-for="FirstName"></label>
+        <input asp-for="FirstName" class="form-control" />
+        <span asp-validation-for="FirstName" class="text-danger"></span>
+    </div>
+    <div class="form-group">
+        <label asp-for="LastName"></label>
+        <input asp-for="LastName" class="form-control" />
+    </div>
+    <div class="form-group">
+        <label asp-for="Class"></label>
+        <input asp-for="Class" class="form-control" />
+    </div>
+    <div class="form-group">
+        <label asp-for="Section"></label>
+        <input asp-for="Section" class="form-control" />
+    </div>
+    <div class="form-group">
+        <label asp-for="Email"></label>
+        <input asp-for="Email" class="form-control" />
+    </div>
+    <div class="form-group">
+        <label asp-for="ContactNo"></label>
+        <input asp-for="ContactNo" class="form-control" />
+    </div>
+    <div class="form-group">
+        <label asp-for="Address"></label>
+        <textarea asp-for="Address" class="form-control"></textarea>
+    </div>
+    <br />
+    <button type="submit" class="btn btn-success">Save</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+</form>
+ *@
+
+
+@model ReportCardSystem.Models.Student
+
+@{
+    ViewData["Title"] = "Add Student";
+}
+
+<!-- Interactive Heading -->
+<div class="alert alert-success shadow-sm rounded-pill text-center">
+    <h4 class="mb-0">
+        🎓 Add New Student Information
+    </h4>
+</div>
+
+<form asp-action="Create" method="post" class="p-4 shadow-lg rounded bg-light mt-3">
+    <div class="mb-3">
+        <label asp-for="RollNo" class="form-label fw-bold"></label>
+        <input asp-for="RollNo" class="form-control" placeholder="Enter Roll No" />
+        <span asp-validation-for="RollNo" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="FirstName" class="form-label fw-bold"></label>
+        <input asp-for="FirstName" class="form-control" placeholder="Enter First Name" />
+        <span asp-validation-for="FirstName" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="LastName" class="form-label fw-bold"></label>
+        <input asp-for="LastName" class="form-control" placeholder="Enter Last Name" />
+    </div>
+
+    <div class="row">
+        <div class="col-md-6 mb-3">
+            <label asp-for="Class" class="form-label fw-bold"></label>
+            <input asp-for="Class" class="form-control" placeholder="Enter Class" />
+        </div>
+        <div class="col-md-6 mb-3">
+            <label asp-for="Section" class="form-label fw-bold"></label>
+            <input asp-for="Section" class="form-control" placeholder="Enter Section" />
+        </div>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Email" class="form-label fw-bold"></label>
+        <input asp-for="Email" class="form-control" placeholder="Enter Email" />
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="ContactNo" class="form-label fw-bold"></label>
+        <input asp-for="ContactNo" class="form-control" placeholder="Enter Contact Number" />
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Address" class="form-label fw-bold"></label>
+        <textarea asp-for="Address" class="form-control" rows="3" placeholder="Enter Address"></textarea>
+    </div>
+
+    <div class="d-flex justify-content-between">
+        <a asp-action="StudentsIndex" class="btn btn-outline-secondary">
+            ⬅️ Back
+        </a>
+        <button  type="submit" class="btn btn-success px-4">
+            ➕ Save Student
+        </button>
+    </div>
+</form>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+
+    <script>
+        // Small fade-in animation on page load
+        document.addEventListener("DOMContentLoaded", function () {
+            const form = document.querySelector("form");
+            form.style.opacity = 0;
+            setTimeout(() => {
+                form.style.transition = "opacity 0.8s ease-in";
+                form.style.opacity = 1;
+            }, 200);
+        });
+    </script>
+}

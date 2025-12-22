@@ -1,0 +1,93 @@
+﻿@{
+    ViewData["Title"] = "Home Page";
+}
+
+<div class="text-center">
+    <h1 class="mb-4">Welcome on Dashboard</h1>
+</div>
+
+@{
+    ViewData["Title"] = "Dashboard";
+    var dashboard = Model;
+}
+
+<div class="container mt-4">
+    <h2 class="mb-4">📊 Admin Dashboard</h2>
+
+    <!-- Info Cards -->
+    <div class="row text-center">
+        <div class="col-md-3">
+            <div class="card shadow-sm border-0 mb-3 bg-light">
+                <div class="card-body">
+                    <h6 class="card-title">Students</h6>
+                    <p class="display-6">@dashboard.TotalStudents</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card shadow-sm border-0 mb-3 bg-light">
+                <div class="card-body">
+                    <h6 class="card-title">Subjects</h6>
+                    <p class="display-6">@dashboard.TotalSubjects</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card shadow-sm border-0 mb-3 bg-light">
+                <div class="card-body">
+                    <h6 class="card-title">Avg %</h6>
+                    <p class="display-6">@dashboard.AveragePercentage.ToString("0.0")%</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card shadow-sm border-0 mb-3 bg-light">
+                <div class="card-body">
+                    <h6 class="card-title">Results</h6>
+                    <p class="mb-1 text-success">✅ @dashboard.Passed Passed</p>
+                    <p class="mb-0 text-danger">❌ @dashboard.Failed Failed</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Charts Row -->
+    <div class="row mt-3">
+        <div class="col-md-6">
+            <div class="card shadow-sm border-0 mb-3">
+                <div class="card-body">
+                    <h6 class="card-title">Pass vs Fail</h6>
+                    <canvas id="resultChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="card shadow-sm border-0 mb-3">
+                <div class="card-body">
+                    <h6 class="card-title">Subject-wise Average</h6>
+                    <canvas id="subjectChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        // Pass vs Fail Pie
+        var ctx1 = document.getElementById('resultChart').getContext('2d');
+        new Chart(ctx1, {
+            type: 'pie',
+            data: {
+                labels: ['Passed', 'Failed'],
+                datasets: [{
+                    data: [@dashboard.Passed, @dashboard.Failed],
+                    backgroundColor: ['#28a745', '#dc3545']
+                }]
+            }
+        });
+    </script>
+// }
+
