@@ -62,11 +62,11 @@ The Report Card Management System is a web-based application that automates stud
 
 ## 🛠️ Technologies Used
 
-> **Frontend:** HTML, CSS, JavaScript
+> **Frontend:** HTML, CSS, JavaScript, ASP.NET MVC
 
-> **Backend:** Java / Python / PHP / Node.js
+> **Backend:** ASP.NET Core Web API
 
-> **Database:** MySQL / PostgreSQL / MongoDB
+> **Database:** SQL Server 
 
 > **Tools:** Git, GitHub 
 
